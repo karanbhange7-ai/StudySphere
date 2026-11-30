@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8fc" />
+  <title>StudySphere — Learn smarter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="StudySphere home">
+      <span class="brand-mark"><i data-lucide="graduation-cap"></i></span>
+      <span>StudySphere</span>
+    </a>
+
+    <nav class="nav-list" aria-label="Main navigation">
+      <button class="nav-item active" data-view="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></button>
+      <button class="nav-item" data-view="courses"><i data-lucide="book-open"></i><span>My Courses</span></button>
+      <button class="nav-item" data-view="calendar"><i data-lucide="calendar-days"></i><span>Calendar</span></button>
+      <button class="nav-item" data-view="notes"><i data-lucide="notebook-tabs"></i><span>Notes</span></button>
+      <button class="nav-item" data-view="assignments"><i data-lucide="clipboard-check"></i><span>Assignments</span></button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="upgrade-card">
+        <div class="upgrade-icon"><i data-lucide="sparkles"></i></div>
+        <strong>Unlock your potential</strong>
+        <p>Get unlimited access to courses</p>
+        <button id="upgradeBtn">Upgrade plan</button>
+      </div>
+      <button class="nav-item" data-view="settings"><i data-lucide="settings"></i><span>Settings</span></button>
+      <button class="profile" id="profileBtn">
+        <span class="avatar">AK</span>
+        <span class="profile-copy"><strong>Alex Kim</strong><small>Student</small></span>
+        <i data-lucide="chevrons-up-down"></i>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu"><i data-lucide="menu"></i></button>
+      <label class="search">
+        <i data-lucide="search"></i>
+        <input id="globalSearch" type="search" placeholder="Search courses, notes, assignments..." />
+        <kbd>⌘ K</kbd>
+      </label>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+        <button class="icon-btn notification-btn" aria-label="Notifications"><i data-lucide="bell"></i><span></span></button>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow" id="dateLabel">Monday, November 30</p>
+          <h1>Good morning, Alex <span>👋</span></h1>
+        </div>
+        <button class="primary-btn" id="addTaskBtn"><i data-lucide="plus"></i>Add task</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Study statistics">
+        <article class="stat-card">
+          <div class="stat-icon purple"><i data-lucide="clock-3"></i></div>
+          <div><p>Study time</p><strong>12.5h</strong><small><b>+2.4h</b> this week</small></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon orange"><i data-lucide="flame"></i></div>
+          <div><p>Study streak</p><strong>8 days</strong><small><b>Keep it up!</b></small></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon blue"><i data-lucide="circle-check-big"></i></div>
+          <div><p>Tasks completed</p><strong>24</strong><small><b>85%</b> completion</small></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon green"><i data-lucide="award"></i></div>
+          <div><p>Certificates</p><strong>3</strong><small><b>1</b> in progress</small></div>
+        </article>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="panel courses-panel">
+          <div class="panel-heading">
+            <div><p class="section-kicker">LEARNING</p><h2>Continue learning</h2></div>
+            <button class="text-btn">View all <i data-lucide="arrow-right"></i></button>
+          </div>
+          <div class="course-list" id="courseList">
+            <article class="course-card" data-search="design fundamentals course ui ux">
+              <div class="course-cover cover-purple"><span>UI</span><i data-lucide="pen-tool"></i></div>
+              <div class="course-info">
+                <div class="course-meta"><span>DESIGN</span><span>Lesson 8 of 12</span></div>
+                <h3>UI/UX Design Fundamentals</h3>
+                <div class="progress-row"><div class="progress"><span style="width:67%"></span></div><strong>67%</strong></div>
+              </div>
+              <button class="course-play" aria-label="Continue UI/UX course"><i data-lucide="play"></i></button>
+            </article>
+            <article class="course-card" data-search="data science python machine learning">
+              <div class="course-cover cover-blue"><span>PY</span><i data-lucide="braces"></i></div>
+              <div class="course-info">
+                <div class="course-meta"><span>TECHNOLOGY</span><span>Lesson 5 of 10</span></div>
+                <h3>Python for Data Science</h3>
+                <div class="progress-row"><div class="progress"><span style="width:50%"></span></div><strong>50%</strong></div>
+              </div>
+              <button class="course-play" aria-label="Continue Python course"><i data-lucide="play"></i></button>
+            </article>
+            <article class="course-card" data-search="digital marketing business strategy">
+              <div class="course-cover cover-green"><span>DM</span><i data-lucide="megaphone"></i></div>
+              <div class="course-info">
+                <div class="course-meta"><span>BUSINESS</span><span>Lesson 3 of 8</span></div>
+                <h3>Digital Marketing Strategy</h3>
+                <div class="progress-row"><div class="progress"><span style="width:38%"></span></div><strong>38%</strong></div>
+              </div>
+              <button class="course-play" aria-label="Continue Marketing course"><i data-lucide="play"></i></button>
+            </article>
+          </div>
+        </section>
+
+        <aside class="right-column">
+          <section class="panel schedule-panel">
+            <div class="panel-heading compact">
+              <div><p class="section-kicker">TODAY</p><h2>My schedule</h2></div>
+              <button class="icon-btn small" aria-label="Open calendar"><i data-lucide="calendar-days"></i></button>
+            </div>
+            <div class="timeline">
+              <article class="timeline-item">
+                <time>09:00</time><span class="timeline-dot purple-dot"></span>
+                <div><strong>Design lecture</strong><p>UI/UX Fundamentals</p></div>
+              </article>
+              <article class="timeline-item">
+                <time>11:30</time><span class="timeline-dot blue-dot"></span>
+                <div><strong>Python study group</strong><p>Library · Room 204</p></div>
+              </article>
+              <article class="timeline-item">
+                <time>15:00</time><span class="timeline-dot orange-dot"></span>
+                <div><strong>Assignment deadline</strong><p>Marketing case study</p></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel tasks-panel">
+            <div class="panel-heading compact">
+              <div><p class="section-kicker">MY DAY</p><h2>Tasks <span class="count" id="taskCount">3</span></h2></div>
+              <button class="icon-btn small" id="smallAddTask" aria-label="Add task"><i data-lucide="plus"></i></button>
+            </div>
+            <div class="task-list" id="taskList">
+              <label class="task"><input type="checkbox" /><span class="custom-check"></span><span><strong>Review design notes</strong><small>Today · 10:30 AM</small></span></label>
+              <label class="task"><input type="checkbox" /><span class="custom-check"></span><span><strong>Complete Python exercise</strong><small>Today · 2:00 PM</small></span></label>
+              <label class="task"><input type="checkbox" /><span class="custom-check"></span><span><strong>Read chapter 6</strong><small>Tomorrow</small></span></label>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <dialog id="taskDialog">
+    <form method="dialog" id="taskForm">
+      <div class="dialog-heading"><div><p class="section-kicker">NEW TASK</p><h2>Add a task</h2></div><button type="button" class="icon-btn" id="closeDialog" aria-label="Close"><i data-lucide="x"></i></button></div>
+      <label>Task name<input id="taskName" required maxlength="50" placeholder="What do you need to do?" /></label>
+      <label>Due time<input id="taskTime" type="time" value="16:00" /></label>
+      <button class="primary-btn full" type="submit">Add task</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast"><i data-lucide="circle-check"></i><span>Task added</span></div>
+  <script src="app.js"></script>
+</body>
+</html>
